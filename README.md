@@ -20,7 +20,7 @@
   <br>
   Installing this plugin alone will not enable YouTube playback.
   <br>
-  Install and run the companion app for Windows x64.
+  Install and run the companion app for Windows, macOS, or Linux.
 </p>
 
 <p align="center">
@@ -62,13 +62,15 @@ For tracks without an MV, enjoy album artwork, lyrics, and customizable backgrou
 
 1. Install **MV Immersive** from the Cider Marketplace.
 2. Download [Cider MV Resolver](https://github.com/YoreYore33/Cider-MV-Resolver).
-3. Extract the Resolver ZIP and run `install.cmd`.
+3. Extract the Resolver ZIP for your platform and run the installer:
+   - **Windows:** run `install.cmd`.
+   - **macOS / Linux:** open a terminal in the extracted folder and run `sh install.sh`.
 4. Restart Cider.
 5. Select **MV Immersive** from the immersive layout picker.
 6. Play a song, open the **MV** button, and save its YouTube video URL.
 7. Adjust the start offset if the video and song begin at different points.
 
-After installation, the Resolver starts automatically when you sign in to Windows.
+After installation, the Resolver starts automatically when you sign in.
 
 ## Troubleshooting
 
@@ -76,29 +78,35 @@ After installation, the Resolver starts automatically when you sign in to Window
 
 If you have not installed it, follow the instructions on the [Cider MV Resolver page](https://github.com/YoreYore33/Cider-MV-Resolver).
 
-If it is already installed, launch:
+If it is already installed, launch it from its install location:
 
-```text
-%LOCALAPPDATA%\CiderMvResolver\CiderMvResolver.exe
-```
+| Platform | Resolver |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\CiderMvResolver\CiderMvResolver.exe` |
+| macOS | `~/Library/Application Support/CiderMvResolver/CiderMvResolver` |
+| Linux | `~/.local/share/CiderMvResolver/CiderMvResolver` |
 
-Then use **Retry** in the plugin. Also check that the configured Resolver address is correct. The default is `http://127.0.0.1:3060`.
+Running the installer again also restarts it. Then use **Retry** in the plugin. Also check that the configured Resolver address is correct. The default is `http://127.0.0.1:3060`.
 
 ### A video fails to load
 
 Check the saved video URL, your internet connection, and whether the Resolver’s bundled yt-dlp needs updating. Expand the error details in the plugin for more information.
 
+### macOS blocks the Resolver
+
+The macOS builds of the Resolver are not notarized by Apple. If macOS blocks it after installation, open **System Settings > Privacy & Security** and allow `CiderMvResolver`, then run `sh install.sh` again.
+
 ## Privacy
 
-MV assignments and settings are stored locally on your PC.
+MV assignments and settings are stored locally on your computer.
 
 Cider MV Resolver listens on `127.0.0.1:3060` and connects to YouTube to obtain temporary playback URLs. It does not save completed video files.
 
 ## Compatibility
 
-- Windows x64
-- Cider `sh.cider.dotnet`
-- Cider MV Resolver for YouTube playback
+- Windows (x64), macOS (Apple Silicon / Intel), Linux (x64)
+- Cider with plugin support
+- Cider MV Resolver 1.2.0 or later for macOS and Linux (1.1.0 or later on Windows for YouTube search)
 
 ## Notice
 
